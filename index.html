@@ -1,0 +1,95 @@
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const messageContainer = document.getElementById('messageContainer');
+    const player = document.getElementById('player');
+    const ball = document.getElementById('ball');
+
+    let noBtnClickCount = 0;
+    const messages = [
+        "Are you sure?",
+        "Think about it!",
+        "Liverpool fans don't give up!",
+        "Come on, say yes!",
+        "You'll never walk alone!",
+        "YNWA means yes!",
+        "For the Kop!",
+        "This is our year!",
+        "Make us champions!",
+        "Yes means trophies!"
+    ];
+
+    function moveNoButton() {
+        const container = document.querySelector('.question-container');
+        const maxX = container.offsetWidth - noBtn.offsetWidth - 40;
+        const maxY = container.offsetHeight - noBtn.offsetHeight - 40;
+
+        const x = Math.random() * maxX;
+        const y = Math.random() * maxY;
+
+        noBtn.style.left = `${x}px`;
+        noBtn.style.top = `${y}px`;
+
+        noBtn.innerHTML = `<i class="fas fa-times"></i> ${
+            messages[noBtnClickCount] || "PLEASE SAY YES!"
+        }`;
+
+        noBtnClickCount++;
+        movePlayerAndBall(x);
+    }
+
+    function movePlayerAndBall(xPosition) {
+        const field = document.querySelector('.field');
+        const percent = xPosition / document.querySelector('.question-container').offsetWidth;
+        const playerX = percent * (field.offsetWidth - player.offsetWidth);
+
+        player.style.left = `${playerX}px`;
+        ball.style.left = `${playerX + 60}px`;
+    }
+
+    function createHeartBalloons(count) {
+        for (let i = 0; i < count; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'heart-balloon';
+            heart.innerHTML = '❤️';
+            heart.style.left = `${Math.random() * 100}%`;
+            heart.style.fontSize = `${Math.random() * 2 + 1}rem`;
+            heart.style.bottom = '-50px';
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.style.opacity = '1';
+                heart.style.top = '-100px';
+            }, i * 200);
+
+            setTimeout(() => heart.remove(), 8000);
+        }
+    }
+
+    noBtn.addEventListener('mouseover', moveNoButton);
+    noBtn.addEventListener('click', moveNoButton);
+    noBtn.addEventListener('touchstart', e => {
+        e.preventDefault();
+        moveNoButton();
+    });
+
+    yesBtn.addEventListener('click', () => {
+        messageContainer.style.display = 'block';
+        createHeartBalloons(25);
+
+        yesBtn.style.display = 'none';
+        noBtn.style.display = 'none';
+
+        player.style.transform = 'scale(1.2)';
+        setTimeout(() => player.style.transform = 'scale(1)', 300);
+
+        // Ball celebration jump
+        ball.style.bottom = '120px';
+        setTimeout(() => {
+            ball.style.bottom = '65px';
+        }, 400);
+    });
+});
+</script>
